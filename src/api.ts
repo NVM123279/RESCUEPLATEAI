@@ -54,7 +54,10 @@ async function requestJson<T>(url: string, init?: RequestInit): Promise<T> {
     headers.Authorization = `Bearer ${token}`;
   }
 
-  const res = await fetch(url, {
+  const aiBase = getAiBaseUrl();
+  const targetUrl = aiBase && url.startsWith('/api/') ? `${aiBase}${url}` : url;
+
+  const res = await fetch(targetUrl, {
     ...init,
     headers,
   });

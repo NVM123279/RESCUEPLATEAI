@@ -255,3 +255,84 @@ def get_job(job_id: str, _auth: AuthContext = Depends(verify_supabase_jwt)):
     if not resp.data:
         raise HTTPException(status_code=404, detail="Job not found.")
     return resp.data
+
+
+@app.get("/api/metrics")
+def get_metrics():
+    try:
+        sb = get_supabase_admin()
+        donations = sb.table("donations").select("*").execute().data or []
+        missions = sb.table("rescue_missions").select("*").execute().data or []
+        orgs = sb.table("organizations").select("*").execute().data or []
+        
+        reported_kg = sum(float(d.get("total_quantity_kg", 0)) for d in donations if not d.get("is_draft"))
+        delivered_missions = [m for m in missions if m.get("status") in ("DELIVERED", "VERIFIED")]
+        delivered_kg = sum(float(m.get("delivered_kg", 0)) for m in delivered_missions)
+        verified_missions = [m for m in missions if m.get("status") == "VERIFIED"]
+        verified_kg = sum(float(m.get("delivered_kg", 0)) for m in verified_missions)
+        
+        return {
+            "reportedKg": round(reported_kg, 1),
+            "acceptedKg": round(sum(float(m.get("allocated_kg", 0)) for m in missions if m.get("status") not in ("CANCELLED", "FAILED")), 1),
+            "collectedKg": round(sum(float(m.get("collected_kg", 0)) for m in missions), 1),
+            "deliveredKg": round(delivered_kg, 1),
+            "verifiedKg": round(verified_kg, 1),
+            "completedDeliveries": len(delivered_missions),
+            "verifiedMissions": len(verified_missions),
+            "failedOrCancelledMissions": len([m for m in missions if m.get("status") in ("FAILED", "CANCELLED")]),
+            "activeDonors": len([o for o in orgs if o.get("role") == "donor" and o.get("verification_status") == "verified"]),
+            "verifiedNgos": len([o for o in orgs if o.get("role") == "ngo" and o.get("verification_status") == "verified"]),
+            "activeVolunteers": len([o for o in orgs if o.get("role") == "volunteer" and o.get("verification_status") == "verified"]),
+            "pendingVerifications": len([o for o in orgs if o.get("verification_status") == "pending_verification"]),
+            "pendingSafetyReviews": len([d for d in donations if d.get("safety_status") in ("REQUIRES_HUMAN_REVIEW", "PENDING_REVIEW")]),
+            "activeMissionsCount": len([m for m in missions if m.get("status") not in ("VERIFIED", "FAILED", "CANCELLED")]),
+            "citiesServed": len(set(o.get("city", "Lahore").strip().lower() for o in orgs if o.get("verification_status") == "verified")),
+        }
+    except Exception:
+        return {
+            "reportedKg": 0, "acceptedKg": 0, "collectedKg": 0, "deliveredKg": 0, "verifiedKg": 0,
+            "completedDeliveries": 0, "verifiedMissions": 0, "failedOrCancelledMissions": 0,
+            "activeDonors": 0, "verifiedNgos": 0, "activeVolunteers": 0, "pendingVerifications": 0,
+            "pendingSafetyReviews": 0, "activeMissionsCount": 0, "citiesServed": 0
+        }
+
+
+@app.get("/api/auth/me")
+def auth_me(auth: AuthContext = Depends(verify_supabase_jwt)):
+    sb = get_supabase_admin()
+    user_resp = sb.table("users").select("*").eq("id", auth.user_id).single().execute()
+    user = user_resp.data or {"id": auth.user_id, "email": auth.email, "role": auth.role, "fullName": auth.email}
+    org = None
+    if user.get("organization_id"):
+        org_resp = sb.table("organizations").select("*").eq("id", user["organization_id"]).single().execute()
+        org = org_resp.data
+    return {"user": user, "organization": org}
+
+
+@app.get("/api/donations")
+def get_donations(_auth: AuthContext = Depends(verify_supabase_jwt)):
+    sb = get_supabase_admin()
+    resp = sb.table("donations").select("*").order("created_at", desc=True).execute()
+    return resp.data or []
+
+
+@app.get("/api/matches")
+def get_matches(_auth: AuthContext = Depends(verify_supabase_jwt)):
+    sb = get_supabase_admin()
+    resp = sb.table("matches").select("*").order("id", desc=True).execute()
+    return resp.data or []
+
+
+@app.get("/api/missions")
+def get_missions(_auth: AuthContext = Depends(verify_supabase_jwt)):
+    sb = get_supabase_admin()
+    resp = sb.table("rescue_missions").select("*").order("created_at", desc=True).execute()
+    return resp.data or []
+
+
+@app.get("/api/notifications")
+def get_notifications(_auth: AuthContext = Depends(verify_supabase_jwt)):
+    sb = get_supabase_admin()
+    resp = sb.table("notifications").select("*").order("created_at", desc=True).limit(30).execute()
+    return resp.data or []
+
