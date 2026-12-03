@@ -1,0 +1,184 @@
+@import "tailwindcss";
+
+@theme {
+  --color-deep-forest: #123D2C;
+  --color-fresh-green: #2D8A57;
+  --color-lime-accent: #B8D986;
+  --color-warm-off-white: #F8F9F5;
+  --color-deep-charcoal: #19231F;
+  --color-muted-gray: #68736D;
+  --color-amber-warning: #E5A23B;
+  --color-crimson-error: #D9534F;
+  --color-success: #2D8A57;
+  --color-success-container: #CDFBE2;
+  --color-on-success-container: #00210F;
+  --color-warning: #825500;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FFDDB4;
+  --color-on-warning-container: #291800;
+  --color-info: #1E5F8A;
+  --color-on-info: #FFFFFF;
+  --color-info-container: #E0F0FA;
+  --color-on-info-container: #0B2E47;
+
+  --color-light-primary: #123D2C;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #CDFBE2;
+  --color-light-on-primary-container: #002114;
+  --color-light-secondary: #006D3E;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #C2FFD2;
+  --color-light-on-secondary-container: #00210F;
+  --color-light-tertiary: #4B6721;
+  --color-light-on-tertiary: #FFFFFF;
+  --color-light-tertiary-container: #CCEE99;
+  --color-light-on-tertiary-container: #121F00;
+
+  --color-light-surface: #F8F9F5;
+  --color-light-on-surface: #19231F;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F1F5F0;
+  --color-light-surface-container: #EBF3EC;
+  --color-light-surface-container-high: #DDE4DE;
+  --color-light-on-surface-variant: #56615B;
+  --color-light-outline: #68736D;
+  --color-light-outline-variant: #C1C8C2;
+  --color-light-error: #8B191D;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD7;
+  --color-light-on-error-container: #410004;
+
+  --font-display: "Radio Canada Big", sans-serif;
+  --font-headline: "Radio Canada Big", sans-serif;
+  --font-title: "Manrope", sans-serif;
+  --font-body: "Manrope", sans-serif;
+  --font-label: "Manrope", sans-serif;
+  --font-mono: "Fira Code", monospace;
+
+  --spacing-gutter-xs: 4px;
+  --spacing-gutter-sm: 8px;
+  --spacing-gutter-md: 16px;
+  --spacing-gutter-lg: 24px;
+  --spacing-gutter-xl: 32px;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-body);
+    background-color: var(--color-light-surface);
+    color: var(--color-light-on-surface);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+/* Stitch typographic scale utilities */
+.text-display-lg {
+  font-size: 56px;
+  line-height: 62px;
+  letter-spacing: -1.2px;
+  font-weight: 700;
+}
+.text-display-lg-mobile {
+  font-size: 32px;
+  line-height: 38px;
+  letter-spacing: -0.6px;
+  font-weight: 700;
+}
+.text-display-md {
+  font-size: 40px;
+  line-height: 46px;
+  letter-spacing: -0.8px;
+  font-weight: 700;
+}
+.text-display-md-mobile {
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.4px;
+  font-weight: 700;
+}
+.text-headline-lg {
+  font-size: 30px;
+  line-height: 36px;
+  letter-spacing: -0.5px;
+  font-weight: 600;
+}
+.text-headline-md {
+  font-size: 24px;
+  line-height: 30px;
+  letter-spacing: -0.3px;
+  font-weight: 600;
+}
+.text-headline-sm {
+  font-size: 20px;
+  line-height: 26px;
+  letter-spacing: -0.2px;
+  font-weight: 600;
+}
+.text-title-lg {
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: -0.1px;
+  font-weight: 600;
+}
+.text-title-md {
+  font-size: 16px;
+  line-height: 22px;
+  letter-spacing: 0px;
+  font-weight: 600;
+}
+.text-body-lg {
+  font-size: 17px;
+  line-height: 26px;
+  font-weight: 400;
+}
+.text-body-md {
+  font-size: 15px;
+  line-height: 22px;
+  font-weight: 400;
+}
+.text-body-sm {
+  font-size: 13px;
+  line-height: 19px;
+  font-weight: 400;
+}
+.text-label-lg {
+  font-size: 14px;
+  line-height: 20px;
+  font-weight: 600;
+}
+.text-label-md {
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.2px;
+  font-weight: 600;
+}
+.text-mono-md {
+  font-size: 13px;
+  line-height: 18px;
+  font-weight: 500;
+}

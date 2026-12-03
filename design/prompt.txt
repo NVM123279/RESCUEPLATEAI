@@ -1,0 +1,200 @@
+IMPLEMENT STITCH DESIGNS INTO EXISTING RESCUEPLATE AI PROJECT
+Act as a senior frontend engineer and design-system implementation specialist.
+I have created the complete RescuePlate AI UI/UX designs using Google Stitch.
+I am providing:
+
+
+Stitch design references.
+
+Screenshots.
+
+Exported assets.
+
+Generated UI code, where available.
+Your task is to implement these designs in my EXISTING RescuePlate AI codebase.
+IMPORTANT:
+The Stitch designs are the visual source of truth.
+Follow the provided design references as closely as possible.
+Do not invent a different visual identity.
+Do not redesign the screens unnecessarily.
+1. EXISTING TECHNOLOGY
+Frontend:
+
+
+React.
+
+Vite.
+
+TypeScript.
+
+Tailwind CSS.
+
+Existing component library.
+Backend:
+
+
+Separate Python FastAPI application.
+
+Gemini API.
+
+LangGraph where appropriate.
+Database:
+
+
+Supabase PostgreSQL.
+
+Supabase Auth.
+
+Supabase Storage.
+Hosting:
+
+
+Vercel frontend project.
+
+Separate Vercel FastAPI backend project.
+2. DESIGN IMPLEMENTATION
+First inspect all Stitch references.
+Identify:
+
+
+Colors.
+
+Typography.
+
+Spacing.
+
+Component dimensions.
+
+Navigation.
+
+Sidebar.
+
+Card styles.
+
+Button styles.
+
+Form styles.
+
+Charts.
+
+Responsive breakpoints.
+Create reusable design tokens and shared components.
+Implement all portals with the same visual identity.
+3. DO NOT BREAK EXISTING FUNCTIONALITY
+Before modifying code:
+
+
+Audit the repository.
+
+Identify existing routes.
+
+Identify existing authentication.
+
+Identify existing Supabase integration.
+
+Identify existing API services.
+
+Identify existing portals.
+
+Identify existing agent modules.
+Preserve all working functionality.
+Do not replace working business logic with static mock data.
+Do not create duplicate applications.
+4. FUNCTIONAL REQUIREMENTS
+Every screen must use real application data wherever the relevant backend functionality exists.
+Connect:
+
+
+Donation forms to Supabase.
+
+Authentication to Supabase Auth.
+
+Matching screens to the matching API.
+
+Mission screens to real mission records.
+
+Volunteer assignments to actual assignments.
+
+Delivery confirmation to verification endpoints.
+
+Analytics to real database queries.
+
+Agent command center to persisted agent runs.
+For unfinished backend functionality, create clearly identified integration boundaries and report what is missing.
+Do not claim a feature is functional if it is only visually implemented.
+5. COMPONENT ARCHITECTURE
+Create reusable components for:
+
+
+Navigation.
+
+Sidebar.
+
+Dashboard shell.
+
+Metric cards.
+
+Data tables.
+
+Charts.
+
+Forms.
+
+Modals.
+
+Notifications.
+
+Status badges.
+
+Loading skeletons.
+
+Empty states.
+
+Error states.
+Keep components maintainable and avoid giant files.
+6. RESPONSIVE DESIGN
+Match the Stitch desktop references.
+Also implement responsive behavior for:
+
+
+Mobile.
+
+Tablet.
+
+Desktop.
+Make the volunteer experience particularly easy to operate on a mobile phone.
+7. IMPLEMENTATION PROCESS
+Work in controlled phases.
+Phase 1: Design tokens and shared components.
+Phase 2: Public website.
+Phase 3: Authentication and onboarding.
+Phase 4: Donor portal.
+Phase 5: NGO portal.
+Phase 6: Volunteer portal.
+Phase 7: Admin portal.
+Phase 8: AI Command Center.
+Phase 9: Responsive polish and accessibility.
+Phase 10: Production build and Vercel deployment checks.
+After every phase:
+
+
+List files changed.
+
+Run the build.
+
+Report errors.
+
+Verify screen consistency.
+
+Identify incomplete API integrations.
+8. VERCEL REQUIREMENTS
+The frontend must remain a Vite static application.
+The FastAPI backend must remain a separate Vercel Python Functions application.
+Do not combine the frontend with a permanent Express server.
+Do not run FastAPI as a permanent Uvicorn server.
+Preserve the existing monorepo structure unless a safe migration is necessary.
+Verify both deployments independently.
+FINAL REQUIREMENT:
+Recreate the provided Stitch design accurately while making it a genuinely functional RescuePlate AI product.
+Design quality and real application functionality are equally important.
+Start by inspecting the existing repository and Stitch references. Then propose the implementation plan before changing existing files. You can hotlink images from the html

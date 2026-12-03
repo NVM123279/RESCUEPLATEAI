@@ -1,0 +1,662 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>RescuePlate AI — From Surplus to Someone&#39;s Next Meal</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="f33a7083084b218d===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'deep-forest': '#123D2C',
+        'fresh-green': '#2D8A57',
+        'lime-accent': '#B8D986',
+        'warm-off-white': '#F8F9F5',
+        'deep-charcoal': '#19231F',
+        'muted-gray': '#68736D',
+        'amber-warning': '#E5A23B',
+        'crimson-error': '#D9534F',
+        'success': '#2D8A57',
+        'success-container': '#CDFBE2',
+        'on-success-container': '#00210F',
+        'warning': '#825500',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FFDDB4',
+        'on-warning-container': '#291800',
+        'info': '#1E5F8A',
+        'on-info': '#FFFFFF',
+        'info-container': '#E0F0FA',
+        'on-info-container': '#0B2E47',
+        'light-primary': '#123D2C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#CDFBE2',
+        'light-on-primary-container': '#002114',
+        'light-secondary': '#006D3E',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#C2FFD2',
+        'light-on-secondary-container': '#00210F',
+        'light-tertiary': '#4B6721',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#CCEE99',
+        'light-on-tertiary-container': '#121F00',
+        'light-surface': '#F8F9F5',
+        'light-on-surface': '#19231F',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F1F5F0',
+        'light-surface-container': '#EBF3EC',
+        'light-surface-container-high': '#DDE4DE',
+        'light-on-surface-variant': '#56615B',
+        'light-outline': '#68736D',
+        'light-outline-variant': '#C1C8C2',
+        'light-error': '#8B191D',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD7',
+        'light-on-error-container': '#410004',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Radio Canada Big"', 'sans-serif'],
+        'headline': ['"Radio Canada Big"', 'sans-serif'],
+        'title': ['"Manrope"', 'sans-serif'],
+        'body': ['"Manrope"', 'sans-serif'],
+        'label': ['"Manrope"', 'sans-serif'],
+        'mono': ['"Fira Code"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-1.2px', fontWeight: '700' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.6px', fontWeight: '700' }],
+        'display-md': ['40px', { lineHeight: '46px', letterSpacing: '-0.8px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-lg': ['30px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['17px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['15px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '19px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700&amp;family=Fira+Code:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Top Navigation -->
+    <header class="sticky top-0 z-30 bg-light-surface border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg h-16 flex items-center justify-between gap-gutter-sm lg:gap-gutter-lg">
+        <a href="#top" class="flex items-center gap-2 shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary rounded">
+          <svg width="26" height="26" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <rect width="28" height="28" rx="6" fill="#123D2C"></rect>
+            <path d="M8.5 16.5C8.5 12.3579 11.8579 9 16 9H20V13C20 17.1421 16.6421 20.5 12.5 20.5H8.5V16.5Z" fill="#B8D986"></path>
+            <circle cx="13.5" cy="14.5" r="2.25" fill="#123D2C"></circle>
+          </svg>
+          <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface tracking-tight shrink-0">RescuePlate AI</span>
+        </a>
+
+        <nav aria-label="Primary navigation" class="hidden lg:flex items-center gap-6">
+          <a href="#top" data-design-text-token="label-lg" class="font-label text-label-lg text-light-primary">Home</a>
+          <a href="#how-it-works" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">How It Works</a>
+          <a href="#technology" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Our Technology</a>
+          <a href="#impact" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">Impact</a>
+          <a href="#mission" data-design-text-token="label-lg" class="font-label text-label-lg text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">About</a>
+        </nav>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <a href="#login" data-design-text-token="label-lg" class="px-2.5 py-2 rounded font-label text-label-lg text-light-on-surface hover:bg-light-surface-container-low transition-colors duration-state-change shrink-0">Login</a>
+          <!-- COMPONENT: button-primary -->
+          <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+            <span data-design-text-token="label-lg">Get Started</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="top" class="flex-1">
+
+      <!-- Hero Section -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg pt-12 pb-16 lg:pt-20 lg:pb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+          <div class="lg:col-span-6 flex flex-col gap-6">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container border border-light-outline-variant">
+              <span class="material-symbols-outlined text-light-secondary text-body-sm" aria-hidden="true">location_on</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Launching in Lahore, Pakistan · From Surplus to Someone&#39;s Next Meal</span>
+            </div>
+
+            <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface text-balance">
+              Good Food Should Never Go to Waste.
+            </h1>
+
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant max-w-prose text-pretty">
+              RescuePlate AI transforms surplus food into meaningful impact by connecting food businesses with organizations that feed communities.
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <!-- COMPONENT: button-primary -->
+              <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-primary text-light-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+                <span data-design-text-token="label-lg">Donate Surplus Food</span>
+              </button>
+
+              <!-- COMPONENT: button-secondary -->
+              <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+                <span data-design-text-token="label-lg">Become a Partner</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-3 gap-4 pt-4 border-t border-light-outline-variant">
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">AI Safety Review</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Every batch checked</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Verified NGOs</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Vetted kitchens &amp; banks</span>
+              </div>
+              <div class="flex flex-col gap-0.5">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Chain of Custody</span>
+                <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">QR-confirmed delivery</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 flex flex-col gap-4">
+            <div class="rounded-lg overflow-hidden border border-light-outline-variant bg-light-surface-container-lowest shadow-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDEcwOGD83yA2PUWRTQJv9FVTUSAvhJtwRr4b15IpkKrfD03s94kWQMPtqQKlXkXM7Guded2yj5KTBbZbgcU2lvvVQoq__-r8LnuifI_jAJ-6xYKwG1FSal3AfLHPRgIR7N-SqSbxECN8dK5XeZs4e6O3O8-yLH4_gDJSewMYKjw_0PMTMkJYhSEeLg6yDmkm_a1GMPWPaVAi_KJbVBDd9-F0M58D4DOgjQA5tAqiWsfjM5HkqMNiwB7KY" alt="Restaurant kitchen staff packing surplus meals into sealed containers with a volunteer courier ready for community delivery in Lahore" class="w-full h-72 sm:h-80 lg:h-96 object-cover" data-stitch-original-src="88ffa0793acb2c5a===../../images/hero_food_rescue.jpg">
+              <div class="p-4 bg-light-surface-container-lowest border-t border-light-outline-variant grid grid-cols-1 sm:grid-cols-3 gap-3">
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">restaurant</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Food Donor</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Logs surplus batch</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">hub</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">AI Orchestrator</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Verifies &amp; matches</span>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">local_shipping</span>
+                  <div class="flex flex-col">
+                    <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Volunteer &amp; NGO</span>
+                    <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Delivers with proof</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 1 & 2. Food Waste Problem & Food Insecurity Challenge -->
+      <section class="bg-light-surface-container-lowest border-y border-light-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg">
+          <div class="max-w-2xl mb-12 flex flex-col gap-3">
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+              Two urgent realities separated by a coordination gap.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Edible food is discarded every evening across commercial kitchens while community organizations struggle to secure predictable, safe meals.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-warning">01 · Food Waste Problem</span>
+                <span class="material-symbols-outlined text-warning text-title-lg" aria-hidden="true">delete_sweep</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                Safe, unserved surplus has nowhere fast to go.
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Restaurants, hotels, bakeries, and supermarkets end each service with high-quality prepared meals and fresh inventory. Without instant safety vetting and reliable pickup logistics, businesses are forced to discard edible food.
+              </p>
+            </article>
+
+            <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="h-full bg-light-surface border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-4">
+              <header class="flex items-center justify-between gap-3">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">02 · Food Insecurity Challenge</span>
+                <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">volunteer_activism</span>
+              </header>
+              <h3 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-surface">
+                Community kitchens need verified, timely supply.
+              </h3>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                NGOs, shelters, and food banks serve thousands of families daily on constrained budgets. Manual phone calls and ad-hoc pickups leave capacity underutilized and communities underserved.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3 & 4. Pakistan-Focused Mission & RescuePlate AI Solution -->
+      <section id="mission" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-16 lg:py-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+          <div class="lg:col-span-5 flex flex-col gap-4">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Pakistan-Focused Mission</span>
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+              Built for Pakistan, starting in Lahore.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+              Lahore&#39;s hospitality corridors—from Gulberg and DHA to Model Town and Johar Town—produce daily surplus alongside dense neighborhood need. RescuePlate AI is engineered for local cuisine types, tropical ambient temperatures, and urban delivery windows.
+            </p>
+          </div>
+
+          <div class="lg:col-span-7 bg-light-primary text-light-on-primary rounded-lg p-gutter-lg lg:p-gutter-xl flex flex-col gap-6">
+            <div class="flex items-center justify-between gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-lime-accent">The RescuePlate AI Solution</span>
+              <span class="material-symbols-outlined text-lime-accent text-headline-md" aria-hidden="true">eco</span>
+            </div>
+            <h3 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-primary text-balance">
+              Intelligent, auditable food redistribution from kitchen to community table.
+            </h3>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-primary/90 text-pretty">
+              Instead of manual spreadsheets or unverified handoffs, RescuePlate AI coordinates every step: classifying food batches, enforcing safety expiry rules, matching nearby NGOs with open capacity, and dispatching verified volunteers with QR-backed proof of delivery.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-4 border-t border-light-on-primary/20">
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-lime-accent">Lahore First</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Initial city network</p>
+              </div>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-lime-accent">7 AI Agents</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Human-supervised</p>
+              </div>
+              <div>
+                <p data-design-text-token="title-md" class="font-title text-title-md text-lime-accent">4 User Portals</p>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-primary/80">Donor, NGO, Volunteer, Admin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. How It Works -->
+      <section id="how-it-works" class="bg-light-surface-container-low border-y border-light-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+            <div class="max-w-2xl flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">End-to-End Workflow</span>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface">
+                How a rescue mission unfolds
+              </h2>
+            </div>
+            <a href="#technology" data-design-text-token="label-lg" class="inline-flex items-center gap-1.5 font-label text-label-lg text-light-primary hover:underline">
+              <span>Explore full 9-step journey</span>
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+            </a>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 items-stretch">
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">inventory_2</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">STEP 01</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Donor reports surplus</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Kitchen logs food type, quantity, preparation time, storage state, and pickup window.</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">health_and_safety</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">STEP 02</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">AI safety &amp; matching</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Safety Agent screens eligibility while Matching Agent ranks nearby verified NGOs by capacity.</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-primary text-headline-md" aria-hidden="true">handshake</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">STEP 03</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">NGO accepts &amp; dispatch</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Recipient organization confirms intake and Logistics Agent assigns a nearby volunteer courier.</p>
+            </article>
+
+            <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-3">
+              <div class="flex items-center justify-between">
+                <span class="material-symbols-outlined text-light-secondary text-headline-md" aria-hidden="true">qr_code_scanner</span>
+                <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant tabular-nums">STEP 04</span>
+              </div>
+              <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Verified delivery</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">QR pickup, recipient confirmation, and Verification Agent evidence check record the impact.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. AI Agent Ecosystem -->
+      <section id="technology" class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-16 lg:py-24">
+        <div class="max-w-2xl mb-12 flex flex-col gap-3">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">AI Architecture</span>
+          <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface text-balance">
+            Seven specialized AI agents, one Orchestrator.
+          </h2>
+          <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-surface-variant text-pretty">
+            Each agent handles a distinct operational responsibility with transparent audit logs and human-in-the-loop safety controls.
+          </p>
+        </div>
+
+        <!-- Central Orchestrator Banner -->
+        <div class="mb-6 bg-light-surface-container-lowest border border-light-primary rounded-md p-gutter-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div class="flex items-start gap-4">
+            <div class="w-11 h-11 rounded bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-headline-sm" aria-hidden="true">account_tree</span>
+            </div>
+            <div class="flex flex-col gap-1">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-light-on-surface">Orchestrator Agent</h3>
+                <span data-design-text-token="label-md" class="px-2 py-0.5 rounded-full bg-success-container text-on-success-container font-label text-label-md">Central Layer</span>
+              </div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant">
+                Coordinates end-to-end state transitions across all six specialist agents, manages retries, and pauses for human approval when safety flags arise.
+              </p>
+            </div>
+          </div>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-primary shrink-0">Gemini AI · FastAPI</span>
+        </div>
+
+        <!-- Six Specialist Agents -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">document_scanner</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Detection Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Classifies surplus food photos and descriptions into standardized categories, meal equivalents, and allergen profiles.</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">trending_up</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Forecasting Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Predicts recurring donor surplus windows and neighborhood NGO demand across Lahore zones.</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">verified_user</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Safety Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Evaluates preparation time, storage temperature, and shelf-life limits—routing borderline batches to human review.</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">join_inner</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Matching Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Ranks verified NGOs using proximity, cold-chain capability, dietary fit, and available intake capacity.</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-primary text-title-lg" aria-hidden="true">route</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Logistics Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Coordinates volunteer dispatch, transport requirements, and time-critical pickup windows.</p>
+          </article>
+
+          <article class="h-full bg-light-surface-container-lowest border border-light-outline-variant rounded-md p-gutter-lg flex flex-col gap-2">
+            <div class="flex items-center gap-2.5">
+              <span class="material-symbols-outlined text-light-secondary text-title-lg" aria-hidden="true">fact_check</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Verification Agent</h3>
+            </div>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant text-pretty">Audits pickup QR codes, delivery evidence photos, and recipient quantity confirmations before logging impact.</p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 7 & 8. Benefits for Donors & Benefits for NGOs -->
+      <section class="bg-light-surface-container-lowest border-y border-light-outline-variant py-16 lg:py-24">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col gap-16">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBeLhAV0BAkx9BRT8lykIzDZtlAmuYRAXv3h3eFAoNND2u1amSlc-QtQvx1NiY8WSbB46XRNN1t7lsMJbW3otPusSTy5yibDHnYfH_PdKVVMGCFtd9efcJmi6E6qgOLUNBp0h-Lo7PYDVhQGhe4hQl1RsVh9m0bU6IiGuw8rfABKvhzu_bkYJ3OIb8M98pnNwLxqGsPfExpTW2N50qAHYmUHzz3oEUERIOIYWkOtPkwZoQ3KZET" alt="Artisan bakery in Lahore organizing fresh surplus loaves into clean crates for evening food rescue" class="w-full h-80 object-cover rounded-lg border border-light-outline-variant" data-stitch-original-src="4cd3780b926294be===../../images/donor_bakery.jpg">
+            </div>
+            <div class="lg:col-span-6 flex flex-col gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">For Food Donors</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                Built for restaurants, hotels, bakeries, and supermarkets.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Report surplus in under two minutes with guided safety inputs, automatic recipient matching, and auditable impact records for your sustainability reporting.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Structured 7-step donation intake with AI photo classification</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Verified chain-of-custody from kitchen door to NGO handoff</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Real-time pickup tracking and exportable impact analytics</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+            <div class="lg:col-span-6 lg:order-2">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAJDB80jvm0v_TrKJ91x_Rf0n9wld2q7LLGnB5MoIZ0T6ji8jcvbcQ049Z_8Q5W7B-fCKG0SBOjS6LZkEeig2tcTXVjdIvTZmyg9ZuWk4I7rQcfjI8bEePxZ9ZXyA17YPdoRq08PUgdg2Q-fBD48GjAcC1zVSFfpgFSAG2LNbjenfj3aJRDaBPmfPnGzBTQthUhhgy41DFKg6frhOLlb7DVXjcxqbLRMw5GqO9K1YtHEaYtl59xBdI-0Xg" alt="Verified NGO staff and volunteers serving warm meals in a clean community kitchen in Pakistan" class="w-full h-80 object-cover rounded-lg border border-light-outline-variant" data-stitch-original-src="6f9d72c73b184e96===../../images/ngo_distribution.jpg">
+            </div>
+            <div class="lg:col-span-6 lg:order-1 flex flex-col gap-4">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">For NGOs &amp; Community Kitchens</span>
+              <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+                Predictable, safety-vetted food matched to your capacity.
+              </h2>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant text-pretty">
+                Receive AI-ranked donation matches that respect your dietary rules, storage capacity, and beneficiary headcount—with full incoming delivery visibility.
+              </p>
+              <ul class="flex flex-col gap-2.5 pt-2">
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Explainable AI match scores with one-tap Accept or Reject</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Live incoming delivery ETAs and volunteer contact details</span>
+                </li>
+                <li class="flex items-center gap-2.5">
+                  <span class="material-symbols-outlined text-light-secondary text-title-md" aria-hidden="true">check_circle</span>
+                  <span data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface">Built-in inventory stock and community distribution logs</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Volunteer Network -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-16 lg:py-20">
+        <div class="bg-light-surface-container border border-light-outline-variant rounded-lg p-gutter-lg lg:p-gutter-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-center">
+          <div class="lg:col-span-8 flex flex-col gap-3">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-light-primary">Volunteer Courier Network</span>
+            <h2 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-light-on-surface">
+              Mobile-first rescue missions on your schedule.
+            </h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-light-on-surface-variant max-w-prose text-pretty">
+              Volunteers browse nearby missions in Lahore, view transport requirements and pickup windows, navigate turn-by-turn, and complete QR-verified handoffs straight from their phone.
+            </p>
+          </div>
+          <div class="lg:col-span-4 flex lg:justify-end">
+            <button data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" type="button" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-light-surface-container-low focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary focus-visible:ring-offset-2 shrink-0">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">directions_bike</span>
+              <span data-design-text-token="label-lg">Join Volunteer Network</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. Verified Impact (Dynamic Metric Placeholders) -->
+      <section id="impact" class="bg-light-surface-container-lowest border-y border-light-outline-variant py-16 lg:py-20">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg">
+          <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div class="flex flex-col gap-2">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-secondary">Verified Impact</span>
+              <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-surface">
+                Live platform telemetry
+              </h2>
+            </div>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+              Dynamic placeholders — populated by verified backend delivery logs
+            </span>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Food Rescued</span>
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">— kg</span>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Deliveries</span>
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">—</span>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Active Donors</span>
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">—</span>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Verified NGOs</span>
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">—</span>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Volunteers</span>
+              <span data-design-text-token="headline-md" class="font-mono text-headline-md text-light-primary tabular-nums">—</span>
+            </div>
+            <div class="bg-light-surface border border-light-outline-variant rounded-md p-4 flex flex-col gap-1">
+              <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-variant">Cities Served</span>
+              <span data-design-text-token="headline-md" class="font-headline text-headline-md text-light-primary">Lahore</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. Partner CTA -->
+      <section class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-16 lg:py-24">
+        <div class="bg-light-primary text-light-on-primary rounded-lg p-8 lg:p-14 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div class="max-w-2xl flex flex-col gap-3">
+            <h2 data-design-text-token="display-md" class="font-headline text-display-md-mobile lg:text-display-md text-light-on-primary text-balance">
+              Turn tonight&#39;s surplus into someone&#39;s next meal.
+            </h2>
+            <p data-design-text-token="body-lg" class="font-body text-body-lg text-light-on-primary/85 text-pretty">
+              Onboard your restaurant, bakery, hotel, or NGO in Lahore and start coordinating verified food rescues.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 shrink-0">
+            <button type="button" class="px-5 py-3 rounded bg-lime-accent text-deep-forest font-label text-label-lg hover:opacity-90 transition-opacity duration-state-change">
+              <span data-design-text-token="label-lg">Donate Surplus Food</span>
+            </button>
+            <button type="button" class="px-5 py-3 rounded border border-light-on-primary/30 text-light-on-primary font-label text-label-lg hover:bg-light-on-primary/10 transition-colors duration-state-change">
+              <span data-design-text-token="label-lg">Become a Partner</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- 12. Footer -->
+    <footer class="bg-light-surface-container-lowest border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg py-12 grid grid-cols-1 md:grid-cols-4 gap-8">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center gap-2">
+            <svg width="24" height="24" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="6" fill="#123D2C"></rect>
+              <path d="M8.5 16.5C8.5 12.3579 11.8579 9 16 9H20V13C20 17.1421 16.6421 20.5 12.5 20.5H8.5V16.5Z" fill="#B8D986"></path>
+              <circle cx="13.5" cy="14.5" r="2.25" fill="#123D2C"></circle>
+            </svg>
+            <span data-design-text-token="title-md" class="font-headline text-title-md text-light-on-surface">RescuePlate AI</span>
+          </div>
+          <p data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">
+            From Surplus to Someone&#39;s Next Meal. Launching in Lahore, Pakistan.
+          </p>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Platform</span>
+          <a href="#how-it-works" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">How It Works</a>
+          <a href="#technology" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Our AI Technology</a>
+          <a href="#impact" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Our Impact</a>
+          <a href="#mission" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">About &amp; Partnerships</a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Portals</span>
+          <a href="#donor" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Food Donor Portal</a>
+          <a href="#ngo" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">NGO / Recipient Portal</a>
+          <a href="#volunteer" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Volunteer Mobile Portal</a>
+          <a href="#login" data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant hover:text-light-on-surface">Partner Login</a>
+        </div>
+
+        <div class="flex flex-col gap-2">
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface">Pakistan Operations</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Lahore Pilot Hub (PKT)</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Food Safety &amp; Verification</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">Privacy &amp; Data Governance</span>
+        </div>
+      </div>
+      <div class="border-t border-light-outline-variant py-5">
+        <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-lg flex flex-col sm:flex-row items-center justify-between gap-2">
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-light-on-surface-variant">© 2026 RescuePlate AI. All rights reserved.</span>
+          <span data-design-text-token="mono-md" class="font-mono text-mono-md text-light-on-surface-variant">Lahore, Pakistan</span>
+        </div>
+      </div>
+    </footer>
+
+  </div>
+
+
+</body></html>

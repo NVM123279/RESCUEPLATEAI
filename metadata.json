@@ -1,0 +1,6 @@
+{
+  "name": "RescuePlate AI",
+  "description": "AI-powered food rescue and surplus redistribution platform connecting food donors, verified NGOs, and volunteer couriers in Lahore, Pakistan.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
