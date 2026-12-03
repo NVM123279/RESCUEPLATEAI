@@ -61,6 +61,7 @@ export default function App() {
   }, []);
 
   const refreshPortalData = useCallback(async (activeUser: SafeUser) => {
+    if (!getStoredToken() || !activeUser) return;
     try {
       const [m, notifs] = await Promise.all([fetchMetrics(), fetchNotifications()]);
       setMetrics(m);
