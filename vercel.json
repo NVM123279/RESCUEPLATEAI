@@ -4,9 +4,7 @@
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "rewrites": [
-    {
-      "source": "/((?!assets/|src/assets/|api/).*)",
-      "destination": "/index.html"
-    }
+    { "source": "/api/(.*)", "destination": "/api/index.py" },
+    { "source": "/((?!assets/|src/assets/|api/).*)", "destination": "/index.html" }
   ]
 }
