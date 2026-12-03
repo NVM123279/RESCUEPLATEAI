@@ -33,7 +33,9 @@ export interface RescuePlateDatabase {
   forecasts: ZoneForecast[];
 }
 
-const DATA_DIR = path.resolve(process.cwd(), 'data');
+const DATA_DIR = process.env.DATA_DIR
+  ? path.resolve(process.env.DATA_DIR)
+  : path.resolve(process.cwd(), 'data');
 const DATA_FILE = path.join(DATA_DIR, 'rescueplate.json');
 
 function createEmptyDatabase(): RescuePlateDatabase {

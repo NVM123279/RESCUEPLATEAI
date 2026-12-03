@@ -185,7 +185,7 @@ export function classifyFoodWithAi(payload: {
   summary: string;
   latencyMs: number;
 }> {
-  return requestJson(`${getAiBaseUrl()}/api/v1/ai/classify-food`, {
+  return requestJson('/api/v1/ai/classify-food', {
     method: 'POST',
     body: JSON.stringify(payload),
   });
@@ -198,7 +198,7 @@ export function analyzeDonationWithAi(donationId: string): Promise<{
   orchestratorSummary: string;
   run: AgentRun;
 }> {
-  return requestJson(`${getAiBaseUrl()}/api/v1/ai/analyze-donation`, {
+  return requestJson('/api/v1/ai/analyze-donation', {
     method: 'POST',
     body: JSON.stringify({ donationId }),
   });
@@ -295,7 +295,7 @@ export function verifyDeliveryWithAi(missionId: string): Promise<{
   mission: RescueMission;
   audit: { verified: boolean; discrepancyDetected: boolean; verificationSummary: string };
 }> {
-  return requestJson(`${getAiBaseUrl()}/api/v1/ai/verify-delivery`, {
+  return requestJson('/api/v1/ai/verify-delivery', {
     method: 'POST',
     body: JSON.stringify({ missionId }),
   });
@@ -365,7 +365,7 @@ export function runForecastDemand(): Promise<{
   forecasts: ZoneForecast[];
   latencyMs: number;
 }> {
-  return requestJson(`${getAiBaseUrl()}/api/v1/ai/forecast-demand`, {
+  return requestJson('/api/v1/ai/forecast-demand', {
     method: 'POST',
   });
 }
